@@ -33,3 +33,7 @@ jobs:
         uses: docker/setup-buildx-action@v4
       - name: Build Docker image
         run: docker buildx build --load -t tor-socks-proxy:${{ github.sha }} .
+      - name: Verify the bundled Tor configuration
+        run: |
+          docker run --rm --network none tor-socks-proxy:${{ github.sha }} \
+            tor --verify-config -f /etc/tor/torrc
