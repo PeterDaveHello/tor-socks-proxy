@@ -37,3 +37,5 @@ jobs:
         run: |
           docker run --rm --network none tor-socks-proxy:${{ github.sha }} \
             tor --verify-config -f /etc/tor/torrc
+      - name: Test Compose port mappings against torrc
+        run: bash tests/compose-ports.sh
